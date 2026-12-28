@@ -19,7 +19,7 @@ probe deployment or fall back to burn-and-close if selector 2 is unsupported.
 - 🧹 Close token accounts, reclaiming rent to the user.
 - Opt-in empty-account cleanup that preserves tokens deposited after a preview.
 - 💸 On-chain fee recipient is enforced by the program.
-- 🧾 Hybrid cleanup fee: `max(floor(gross * 200 / 10000), gross - 2,000,000)` lamports per closed account. For 2,039,280 lamports recovered, the fee is 40,785 lamports.
+- 🧾 Flat 2% cleanup fee: `floor(gross * 200 / 10000)` lamports per closed account. For 2,039,280 lamports recovered, the fee is 40,785 lamports; for 3,000,000, it is 60,000 lamports.
 - ⚡ Automatic batching (default 12 ATAs per transaction).
 - 🪙 Supports SPL Token and Token-2022.
 - 🔐 Supports **frontend partial signing** and **backend full signing** workflows.
@@ -32,7 +32,7 @@ probe deployment or fall back to burn-and-close if selector 2 is unsupported.
 1. The SDK prepares instructions for the selected cleanup path.
 2. The legacy path burns and closes. The new close-empty path closes only eligible
    empty accounts, returning their lamports to the wallet without burning tokens.
-3. The program sends the greater of 2% of recovered rent (rounded down) or the amount above 2,000,000 lamports to the hardcoded fee recipient, per successfully closed account.
+3. The program sends 2% of recovered rent (rounded down) to the hardcoded fee recipient, per successfully closed account.
 4. The SDK never asks for private keys — you sign & send transactions yourself.
 
 ---

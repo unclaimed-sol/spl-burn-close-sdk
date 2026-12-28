@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Document the flat 2% cleanup fee, `floor(gross * 200 / 10000)` per closed account.
+  The program calculates the fee, so instructions, accounts and exports are unchanged
+  and no code update is needed.
+
 ## 1.4.0
 
 - Add `buildCloseEmptyTokenAccountsInstruction` and
