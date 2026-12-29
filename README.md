@@ -111,9 +111,9 @@ but cannot also be the fee recipient. Instructions added to the same transaction
 must preserve these requirements.
 
 The ABI is verified against Rust commit
-[`1f2b10ae668c47de97627de69cdf656878ed9b0e`](https://github.com/nedim1511/unclaimed-sol-close-token-program/commit/1f2b10ae668c47de97627de69cdf656878ed9b0e),
-its [instruction specification](https://github.com/nedim1511/unclaimed-sol-close-token-program/blob/1f2b10ae668c47de97627de69cdf656878ed9b0e/docs/close-empty-token-accounts.md)
-and [deterministic fixture](https://github.com/nedim1511/unclaimed-sol-close-token-program/blob/1f2b10ae668c47de97627de69cdf656878ed9b0e/tests/fixtures/close_empty_token_accounts.json).
+[`ca888d3ff9a81027d0b66cb43fb39ba4b1633436`](https://github.com/nedim1511/unclaimed-sol-close-token-program/commit/ca888d3ff9a81027d0b66cb43fb39ba4b1633436),
+its [instruction specification](https://github.com/nedim1511/unclaimed-sol-close-token-program/blob/ca888d3ff9a81027d0b66cb43fb39ba4b1633436/docs/close-empty-token-accounts.md)
+and [deterministic fixture](https://github.com/nedim1511/unclaimed-sol-close-token-program/blob/ca888d3ff9a81027d0b66cb43fb39ba4b1633436/tests/fixtures/close_empty_token_accounts.json).
 Exact data is `[2]`; metas are writable fee recipient, writable signing wallet,
 read-only token and system programs, then writable mint/token-account pairs.
 Source and local runtime verification do not establish deployment.

@@ -15,10 +15,10 @@ import {
 } from '../dist/index.js';
 
 const rustRoot = resolve(process.argv[2] ?? '../unclaimed-sol-rust-program');
-const rustCommit = '1f2b10ae668c47de97627de69cdf656878ed9b0e';
-const artifactHash = '40c9eb68c0a6e835d8789e87da2aa5f67b9cb18498814078b75e2129b44054aa';
+const rustCommit = 'ca888d3ff9a81027d0b66cb43fb39ba4b1633436';
+const artifactHash = '84be594464340082288f336db7ccd4b355f092921e5395e50c69ea64d6fc2bca';
 const artifact = join(rustRoot, 'target/deploy/unclaimedsol.so');
-assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: rustRoot, encoding: 'utf8' }).trim(), rustCommit);
+assert.equal(execFileSync('git', ['diff', rustCommit, 'HEAD', '--', 'src', 'Cargo.toml', 'Cargo.lock'], { cwd: rustRoot, encoding: 'utf8' }), '');
 assert.equal(execFileSync('git', ['status', '--porcelain', '--', 'src', 'Cargo.toml', 'Cargo.lock'], { cwd: rustRoot, encoding: 'utf8' }), '');
 assert.equal(createHash('sha256').update(readFileSync(artifact)).digest('hex'), artifactHash);
 assert.deepEqual(readFileSync(join(rustRoot, 'tests/fixtures/close_empty_token_accounts.json')),
@@ -28,8 +28,9 @@ const temp = mkdtempSync(join(tmpdir(), 'sdk-close-empty-runtime-'));
 const rpcPort = 18899;
 const rpcUrl = `http://127.0.0.1:${rpcPort}`;
 const payer = Keypair.generate();
-const rent = 2_039_280;
-const fee = 40_785;
+// Above 2,040,816 lamports, so the flat 2% fee is distinguishable from the earlier rule.
+const rent = 3_000_000;
+const fee = 60_000;
 const walletBalance = 10_000_000;
 const feeBalance = 1_000_000;
 const args = ['--ledger', join(temp, 'ledger'), '--bind-address', '127.0.0.1',
@@ -192,6 +193,8 @@ try {
     assert.ok(burnLogs.some(log => log.includes('Instruction: Burn')));
     assert.equal(await connection.getAccountInfo(late), null);
     assert.equal((await connection.getAccountInfo(mint)).data.readBigUInt64LE(36), 0n);
+    assert.equal(await connection.getBalance(FEE_RECIPIENT), recipientBefore + 3 * fee);
+    assert.equal(await connection.getBalance(wallet.publicKey), walletBalance - 999 + 3 * (rent - fee));
     console.log(`PASS ${program}: empty closures, exact fees, late tokens, funded/unsynchronized WSOL, all-skipped success, legacy burn`);
   }
 } finally {
