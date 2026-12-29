@@ -28,8 +28,9 @@ const temp = mkdtempSync(join(tmpdir(), 'sdk-close-empty-runtime-'));
 const rpcPort = 18899;
 const rpcUrl = `http://127.0.0.1:${rpcPort}`;
 const payer = Keypair.generate();
-// Above 2,040,816 lamports, so the flat 2% fee is distinguishable from the earlier rule.
-const rent = 3_000_000;
+// Above 2,040,816 lamports, so the flat 2% fee is distinguishable from the earlier rule,
+// and not divisible by 50: rounding up or rounding the batch total would charge more.
+const rent = 3_000_049;
 const fee = 60_000;
 const walletBalance = 10_000_000;
 const feeBalance = 1_000_000;
