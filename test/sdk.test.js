@@ -105,9 +105,11 @@ for (const [name, instruction, transactions, selector] of [
 
 test('README fee vector and confirmation examples', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
-  const fee = Math.max(Math.floor(2039280 * 200 / 10000), 2039280 - 2000000);
-  assert.equal(fee, 40785);
-  assert.ok(readme.includes(`For 2,039,280 lamports recovered, the fee is ${fee.toLocaleString('en-US')} lamports.`));
+  const fee = gross => Math.floor(gross * 200 / 10000).toLocaleString('en-US');
+  assert.ok(readme.includes(`For 2,039,280 lamports recovered, the fee is ${fee(2039280)} lamports; for 3,000,000, it is ${fee(3000000)} lamports.`));
+  for (const { grossLamports, feeLamports } of fixture.feeExamples) {
+    assert.equal(feeLamports, Math.floor(grossLamports * 200 / 10000));
+  }
   const examples = [...readme.matchAll(/```typescript\n([\s\S]*?)```/g)];
   const sendingExamples = examples.filter(([, code]) => code.includes('sendRawTransaction'));
   assert.equal(sendingExamples.length, 2);

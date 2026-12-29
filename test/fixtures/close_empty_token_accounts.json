@@ -52,11 +52,11 @@
       "grossLamports": 2039280
     },
     {
-      "feeLamports": 157600,
+      "feeLamports": 43152,
       "grossLamports": 2157600
     },
     {
-      "feeLamports": 1000000,
+      "feeLamports": 60000,
       "grossLamports": 3000000
     }
   ],
