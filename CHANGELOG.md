@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.1
 
 - Document the flat 2% cleanup fee, `floor(gross * 200 / 10000)` per closed account.
   The program calculates the fee, so instructions, accounts and exports are unchanged
